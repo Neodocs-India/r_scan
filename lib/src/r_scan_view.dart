@@ -86,9 +86,7 @@ class RScanController extends ChangeNotifier {
   bool isPlay;
   late MethodChannel _methodChannel;
 
-  RScanController({this.isPlay: true})
-      : assert(isPlay != null),
-        super();
+  RScanController({this.isPlay = true}) : super();
 
   void attach(int id) {
     _channel = EventChannel('${_scanType}_$id/event');

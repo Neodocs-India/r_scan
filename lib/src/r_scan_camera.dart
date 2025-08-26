@@ -18,6 +18,7 @@ Future<List<RScanCameraDescription>> availableRScanCameras() async {
     return cameras.map((Map<dynamic, dynamic> camera) {
       return RScanCameraDescription(
         name: camera['name'],
+        formats: [RScanCameraLensDirection.back],
         lensDirection: _parseCameraLensDirection(camera['lensFacing']),
       );
     }).toList();
@@ -182,6 +183,7 @@ class RScanCameraDescription {
   RScanCameraDescription({
     this.name,
     this.lensDirection,
+    required List<dynamic> formats,
   });
 
   final String? name;
